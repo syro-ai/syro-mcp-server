@@ -2,8 +2,33 @@
   "name": "@syro/syro-mcp-server",
   "version": "0.1.0",
   "private": true,
+  "mcpName": "ai.syro/syro-mcp-server",
+  "license": "MIT",
   "type": "module",
   "description": "Local stdio MCP server for Syro: forwards to the Syro API's MCP endpoint with your API key.",
+  "homepage": "https://syro.ai/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/syro-ai/syro-mcp-server.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "syro",
+    "ecommerce",
+    "website-builder"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "integrity",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
   "bin": {
     "syro-mcp-server": "dist/server.js"
   },

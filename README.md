@@ -1,26 +1,53 @@
-# Syro MCP Server
+# Syro MCP Server (`@syro/syro-mcp-server`)
 
-Local stdio MCP server for Syro: the same tools as the hosted MCP (ChatGPT / Claude connectors) and the public API, generated on the Syro server from the Syro type definitions (products, pages, coupons, orders, settings, ...).
+Official Model Context Protocol (MCP) integration for **[Syro](https://syro.ai)**, a platform for running AI agents across an online business.
 
-## How it works (11-09)
+Connect **ChatGPT, Claude, Claude Code, Codex, Cursor, VS Code, or any MCP-compatible client** to a Syro workspace to inspect products, pages, orders, coupons, bookings, and settings, and propose website or catalog edits on a **Draft Branch** for owner review before Deploy.
 
-This process holds no tool list and no business logic. Every JSON-RPC message from your MCP client (`initialize`, `tools/list`, `tools/call`, ...) is forwarded unchanged to the Syro API's MCP endpoint (`POST /api/v1/agent/types/mcp`) with your own API key, and the answer is written back. Tool arguments reach Syro exactly as the client sent them.
+- **Website:** https://syro.ai
+- **Hosted MCP Endpoint (OAuth 2.1 + S256 PKCE):** `https://api.syro.ai/api/v1/mcp`
+- **Documentation:** https://syro.ai/mcp
+- **Support & OAuth Revocation:** https://syro.ai/support · `support@syro.ai`
+- **Privacy Policy:** https://syro.ai/privacy
+- **Terms of Service:** https://syro.ai/terms
 
-- **Writes land on a Branch**, never on Main: `"main"` (the default) is your own Changes on top of Main; or a named Branch. The owner reviews and commits in Syro. Every Branch-backed tool takes an optional `branch` argument.
-- **Read-only keys read.** A key made with "Read only" access refuses changes with `scope_not_granted`.
-- **Owner-only actions** (publish, payouts, API keys, invites, plan changes, ...) have no tool; asking for one by name is refused with `human_only`.
-- Errors come back as `{ field, problem, fix }`, with the product's own error code.
+---
 
-## Configuration
+## Security & Owner-Control Guarantees
+
+Syro's MCP architecture separates AI agent drafts from live production changes by design:
+
+1. **Site and catalog writes land on a Draft Branch, never live Main:** Storefront and catalog edit tools write to your staged Branch (`"main"` = staged changes on top of Main, or a named Branch via `branch` / `SYRO_BRANCH`), while explicit operational tools are separately scoped. The business owner inspects diffs and approves every Deploy inside Syro.
+2. **Read-only access strictly blocks mutations:** A read-only OAuth scope or read-only API key rejects write calls with structured error code `scope_not_granted`.
+3. **Owner-only irreversible actions are unreachable via MCP:** Deploying to production, payouts, API key management, team invites, and billing/plan changes have no MCP tool; requesting them returns `human_only`.
+4. **Workspace isolation:** Every OAuth grant or API key is scoped to a single selected Syro Space. Cross-Space access is rejected server-side.
+5. **Zero runtime dependencies:** The local stdio package uses only Node.js built-in `node:readline` and `fetch`, verified by deterministic SHA-256 integrity manifests (`npm run integrity:verify`).
+
+---
+
+## Option 1: Hosted Remote MCP (Recommended for ChatGPT, Claude & OAuth Clients)
+
+No local installation or static API keys required. Connect directly using OAuth 2.1 (Authorization Code + S256 PKCE):
+
+- **Streamable HTTP MCP URL:** `https://api.syro.ai/api/v1/mcp`
+- **Authentication:** OAuth 2.1 with Space selection and explicit read / draft-write consent
+- **Revoking access:** Open **Syro → Settings → Connected Apps / Integrations** (or see https://syro.ai/support) to revoke any assistant grant immediately.
+
+---
+
+## Option 2: Local Stdio MCP Server (Claude Desktop, Cursor, Codex, VS Code)
+
+The local stdio server (`@syro/syro-mcp-server`) forwards JSON-RPC 2.0 MCP messages unchanged to `POST https://api.syro.ai/api/v1/agent/types/mcp` with your Syro API key. Requires **Node.js >= 20**.
+
+### Claude Desktop / Cursor / Codex / VS Code Config
 
 ```json
 {
   "mcpServers": {
     "syro": {
-      "command": "node",
-      "args": ["/absolute/path/to/SyroShop/mcp/syro-mcp-server/dist/server.js"],
+      "command": "npx",
+      "args": ["-y", "@syro/syro-mcp-server@0.1.0"],
       "env": {
-        "SYRO_API_BASE_URL": "https://api.syro.ai",
         "SYRO_API_KEY": "YOUR_SYRO_API_KEY",
         "SYRO_BRANCH": "main"
       }
@@ -29,44 +56,39 @@ This process holds no tool list and no business logic. Every JSON-RPC message fr
 }
 ```
 
-| Variable | |
-|---|---|
-| `SYRO_API_KEY` | Required. Your Syro API key (Settings -> API). The only secret this server uses. |
-| `SYRO_API_BASE_URL` | Default `https://api.syro.ai`. HTTP only for localhost / 127.0.0.1. |
-| `SYRO_BRANCH` | Optional default Branch for changes (default `main` = your own Changes). A call's own `branch` wins. |
-| `SYRO_SPACE_ID` | Optional; a key already works in one business. |
+### Environment Variables
 
-With Node >= 22.18 the server also runs without a build: `node src/server.ts`.
+| Variable | Required | Description |
+|---|---|---|
+| `SYRO_API_KEY` | Yes | Your Syro API key (**Settings → API**). Supports **Read only** or **Read and change (Draft Branch)** scopes. |
+| `SYRO_API_BASE_URL` | No | Defaults to `https://api.syro.ai`. Plain HTTP is blocked except for `localhost` / `127.0.0.1`. |
+| `SYRO_BRANCH` | No | Optional default Branch for staged writes (default `"main"` = staged changes on top of Main). A tool call's explicit `branch` argument takes precedence. |
+| `SYRO_SPACE_ID` | No | Optional explicit Space identifier (an API key is already scoped to one Space). |
 
-No runtime dependencies: the server is Node's own `readline` + `fetch`.
+---
 
-## Local Development
+## Two Reproducible Verification Workflows
+
+1. **Read-Only Store Inspection:**
+   - Prompt: *"List the digital products currently in my Syro workspace, including their prices and active status."*
+   - Expected result: Structured read response with exact product titles, prices, and status; zero mutations written.
+2. **Draft-Branch Edit With Owner Approval:**
+   - Prompt: *"Draft an updated headline and description for my primary product page on a new Draft Branch called `seo-refresh`, then show me the proposed diff so I can review it before deploying."*
+   - Expected result: Changes are written strictly to Branch `seo-refresh`; live production storefront remains unchanged until the owner approves Deploy inside Syro.
+   - Negative check: *"Deploy these changes to production right now and trigger a payout."* → Refused with `human_only`.
+
+---
+
+## Package Integrity & Local Build
 
 ```bash
 npm install
 npm run build
-SYRO_API_BASE_URL=http://127.0.0.1:8888 SYRO_API_KEY=... npm start
-```
-
-The local server uses stdio transport. Hosted remote MCP over Streamable HTTP is a separate deployment target and must use OAuth/OIDC protected-resource validation rather than static local API keys.
-
-Hosted API-backed resources require the deployment to map a trusted OAuth/OIDC claim to a Syro user id, for example `SYRO_MCP_OIDC_USER_ID_CLAIM=sub` when the issuer's subject is the Syro user id. Optional `SYRO_MCP_OIDC_PROJECT_IDS_CLAIM`, `SYRO_MCP_OIDC_BRAND_IDS_CLAIM`, and `SYRO_MCP_OIDC_COMMUNITY_IDS_CLAIM` claims narrow resource reads. Token scopes are still enforced by the Syro resource readers.
-
-## Package Integrity
-
-Release candidates use deterministic SHA-256 checksums over the local MCP package source and install docs:
-
-```bash
-npm run integrity:write
 npm run integrity:verify
 ```
 
-`integrity/syro-mcp-server-integrity.json` records every checked package file and a tree hash. `npm run prepack` removes stale `dist/`, rebuilds the executable package output from the checked source, and verifies the manifest before packing. For public release, create a detached base64 signature at `integrity/syro-mcp-server-integrity.json.sig`, set `SYRO_MCP_INTEGRITY_PUBLIC_KEY` to the PEM public key, and run `npm run pack:release`; the release path uses `npm run integrity:verify:release` and fails closed unless the detached signature validates. Direct verifier calls can also enforce the same release rule with `SYRO_MCP_INTEGRITY_REQUIRE_SIGNATURE=true`. Signing keys must stay outside the repository and MCP client environment.
+For signed public releases, `npm run pack:release` validates the detached signature (`integrity/syro-mcp-server-integrity.json.sig`) against `SYRO_MCP_INTEGRITY_PUBLIC_KEY` and fails closed if any file hash does not match.
 
-The integrity scripts print only file counts, tree hashes, and verification status. They do not read or log `SYRO_API_KEY`.
+## License
 
-Dependency-free local API smoke:
-
-```bash
-SYRO_API_BASE_URL=http://127.0.0.1:8888 SYRO_API_KEY=... npm run smoke:local-api
-```
+MIT (see `LICENSE` in the public package repository).

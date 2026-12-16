@@ -15,18 +15,18 @@
   "files": [
     {
       "path": "examples/README.md",
-      "bytes": 8445,
-      "sha256": "34531ff047e6aecbbf58375eb3477e4745ff095c8c06936403bef880e2721cc9"
+      "bytes": 8309,
+      "sha256": "5583f654bd9693166502cade6cc6182a8886c9043b1d32dfe5ca5fe01462511c"
     },
     {
       "path": "package.json",
-      "bytes": 1114,
-      "sha256": "ad040577fef21d5f8e2bd1c3a0439a56ffe195b04820aaa0b102879bc9ac1a13"
+      "bytes": 1590,
+      "sha256": "8dba02cb61d272aa952fd59c3cc73bc9f47a43804eb4291c6e30811e78a1e923"
     },
     {
       "path": "README.md",
-      "bytes": 4001,
-      "sha256": "5ceb3df4a0be7ee18f25c02b8cf570d5fec68c3b63fe9f0a22df5fcc75fcbd67"
+      "bytes": 4977,
+      "sha256": "4eaa3f27b999f2de683f4df8990deef672c397bf59407318d852623a0bed4d11"
     },
     {
       "path": "scripts/integrity-common.mjs",
@@ -69,5 +69,5 @@
       "sha256": "ac305e6dbc47c01e8d91151e1136d985f412879626b3996a038488cdcbe9fbf5"
     }
   ],
-  "treeHash": "138f54f6ad1ad0bc07babf94a239787d3ae3c8f70291dd82f8c4a728aabef6b4"
+  "treeHash": "fd0a969bd77d7e88ba0f1e7f4f552e1e4632da3b09cffc84d450027f40201605"
 }

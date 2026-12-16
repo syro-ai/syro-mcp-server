@@ -1,6 +1,6 @@
 # Syro MCP Examples
 
-> Historical local-adapter development examples, **not V1 setup or release-qualified execution instructions**. Use [Syro V1 API/MCP setup](../../../docs/API_MCP_V1_SETUP.md) for current external ports and exact closed bundles. cap-g does not accept `approvals.respond`, `operations.manage` or wildcards. The legacy local adapter's caller-authored `context` is refused by the V1 gateway; do not use these examples to bypass it or assume that registry tools can mutate Main. Hosted OAuth, server-issued Drafts and owner review/Merge are the V1 path.
+> Reference examples for the local stdio MCP transport. For current setup instructions, hosted OAuth 2.1 connection (`https://api.syro.ai/api/v1/mcp`), and the complete projected tool catalog, see [https://syro.ai/mcp](https://syro.ai/mcp). Storefront and catalog edits stage onto a Draft Branch for owner review before Deploy; owner-only actions (Deploy, payouts, API keys, billing) always return `human_only`.
 
 These examples use the local stdio MCP tool names. The Syro API remains authoritative for scopes, tenant boundaries, approval mode, idempotency, rate limits, and capability projection. The local MCP adapter sends `Syro-Execution-Mode: mcp` and discovers capabilities with `projection=mcp`.
 

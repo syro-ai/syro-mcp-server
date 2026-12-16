@@ -1,0 +1,55 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.syro/syro-mcp-server",
+  "title": "Syro",
+  "description": "Connect to a Syro workspace to inspect products and propose website edits for owner review.",
+  "version": "0.1.0",
+  "websiteUrl": "https://syro.ai/mcp",
+  "repository": {
+    "url": "https://github.com/syro-ai/syro-mcp-server",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://syro.ai/brand/logo/syro-app-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.syro.ai/api/v1/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@syro/syro-mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SYRO_API_KEY",
+          "description": "Syro API key from Settings -> API (Read only or Read and Draft-Branch writes).",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "SYRO_BRANCH",
+          "description": "Optional default Draft Branch name for staged edits (defaults to main staged changes).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "SYRO_API_BASE_URL",
+          "description": "Optional Syro API base URL (defaults to https://api.syro.ai).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
