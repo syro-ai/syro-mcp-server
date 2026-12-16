@@ -1,0 +1,73 @@
+{
+  "schema": "syro-mcp-package-integrity.v1",
+  "package": {
+    "name": "@syro/syro-mcp-server",
+    "version": "0.1.0"
+  },
+  "hashAlgorithm": "sha256",
+  "signature": {
+    "algorithm": "sha256-detached-signature",
+    "detachedSignatureFile": "integrity/syro-mcp-server-integrity.json.sig",
+    "publicKeyEnv": "SYRO_MCP_INTEGRITY_PUBLIC_KEY",
+    "requireSignatureEnv": "SYRO_MCP_INTEGRITY_REQUIRE_SIGNATURE",
+    "requiredForPublicRelease": true
+  },
+  "files": [
+    {
+      "path": "examples/README.md",
+      "bytes": 8445,
+      "sha256": "34531ff047e6aecbbf58375eb3477e4745ff095c8c06936403bef880e2721cc9"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1114,
+      "sha256": "ad040577fef21d5f8e2bd1c3a0439a56ffe195b04820aaa0b102879bc9ac1a13"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4001,
+      "sha256": "5ceb3df4a0be7ee18f25c02b8cf570d5fec68c3b63fe9f0a22df5fcc75fcbd67"
+    },
+    {
+      "path": "scripts/integrity-common.mjs",
+      "bytes": 5374,
+      "sha256": "ab1277106ff5472c1e364707efb3f3dba3d52b6f67f8e449e9ba90c26952a645"
+    },
+    {
+      "path": "scripts/verify-integrity-manifest.mjs",
+      "bytes": 988,
+      "sha256": "9f69f8422b44fc1bc5851df57a2f22f535e21aaa5ce7d1474d00d20f8f5d17da"
+    },
+    {
+      "path": "scripts/write-integrity-manifest.mjs",
+      "bytes": 682,
+      "sha256": "00069d3f25efeccfc274af25b7313424b390ecc19f91377ba5ce11b7a8881269"
+    },
+    {
+      "path": "smoke/local-api-smoke.mjs",
+      "bytes": 7725,
+      "sha256": "73e8afafd18e1b047f5c19f87ba87471d4be0290f3429d6ea4b327e1fe8dbc74"
+    },
+    {
+      "path": "src/apiClient.ts",
+      "bytes": 8552,
+      "sha256": "05da6487328a4d61a946fe73d94e1dfd4b4ee26bfb0730852ab6a70901244da5"
+    },
+    {
+      "path": "src/protocol.ts",
+      "bytes": 1031,
+      "sha256": "29570fb7e09290ab980549e78e9fe2d2c558b0108ff650a034ca1d161a2f217f"
+    },
+    {
+      "path": "src/server.ts",
+      "bytes": 6284,
+      "sha256": "39d3cc26e6a77fac4a33ef2224a6e1e208ccb68b086654aaca0685e734d27044"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 334,
+      "sha256": "ac305e6dbc47c01e8d91151e1136d985f412879626b3996a038488cdcbe9fbf5"
+    }
+  ],
+  "treeHash": "138f54f6ad1ad0bc07babf94a239787d3ae3c8f70291dd82f8c4a728aabef6b4"
+}

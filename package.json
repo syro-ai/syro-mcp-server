@@ -1,0 +1,29 @@
+{
+  "name": "@syro/syro-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local stdio MCP server for Syro: forwards to the Syro API's MCP endpoint with your API key.",
+  "bin": {
+    "syro-mcp-server": "dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean:dist": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "integrity:write": "node scripts/write-integrity-manifest.mjs",
+    "integrity:verify": "node scripts/verify-integrity-manifest.mjs",
+    "integrity:verify:release": "node scripts/verify-integrity-manifest.mjs --require-signature",
+    "prepack": "npm run clean:dist && npm run build && npm run integrity:verify",
+    "pack:release": "npm run clean:dist && npm run build && npm run integrity:verify:release && npm pack",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "smoke:local-api": "node smoke/local-api-smoke.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.5.3",
+    "@types/node": "22.5.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
