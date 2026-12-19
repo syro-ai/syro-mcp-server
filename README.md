@@ -99,6 +99,14 @@ The local stdio server (`@syroai/syro-mcp-server`) forwards JSON-RPC 2.0 MCP mes
 
 ---
 
+## Try Online & Inspect on Glama
+
+Browse Syro's hosted connector record on **[Glama](https://glama.ai/mcp/connectors/ai.syro/syro-mcp-server)** to:
+- view connector metadata, OAuth 2.1 transport details, and quality signals
+- test and inspect the server online using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+
+---
+
 ## Package Integrity & Local Build
 
 ```bash
