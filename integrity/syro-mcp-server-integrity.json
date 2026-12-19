@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6424,
-      "sha256": "5ca04519bf965d75c07080ac17595f4f4ef4dac43a56b51370d1af9ddd19649f"
+      "bytes": 6559,
+      "sha256": "036d456c26cd1f710f4fb6d8841325e1bf2d9c673665e05bdd707114cbf43864"
     },
     {
       "path": "scripts/integrity-common.mjs",
@@ -69,5 +69,5 @@
       "sha256": "ac305e6dbc47c01e8d91151e1136d985f412879626b3996a038488cdcbe9fbf5"
     }
   ],
-  "treeHash": "3ce9585295066ca776a7e332e875486cf6f091d950c0d1719f28548d1d97e967"
+  "treeHash": "dfd4c4e474d2e5a8870df00c84b4da6df79122aa1f26659b440fe92bf51aa889"
 }

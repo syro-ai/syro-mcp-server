@@ -1,0 +1,24 @@
+{
+  "name": "syro",
+  "displayName": "Syro",
+  "version": "0.1.0",
+  "description": "Connect Claude to a Syro workspace via hosted OAuth 2.1 MCP to inspect storefronts, digital & physical products, Calendar Bookings, orders, and coupons, and propose edits safely on Draft Branches for owner review.",
+  "author": {
+    "name": "Syro",
+    "email": "support@syro.ai",
+    "url": "https://syro.ai"
+  },
+  "homepage": "https://syro.ai/mcp/claude",
+  "privacyPolicyUrl": "https://syro.ai/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "repository": "https://github.com/syro-ai/syro-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "syro",
+    "ecommerce",
+    "storefront",
+    "bookings",
+    "mcp",
+    "draft-branches"
+  ]
+}

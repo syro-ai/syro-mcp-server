@@ -49,8 +49,11 @@ No local installation or static API keys required. Connect directly using OAuth 
 - **Revoking access:** Open **Syro → Settings → Connected Apps / Integrations** (or see https://syro.ai/support) to revoke any assistant grant immediately.
 
 ```bash
-# Claude Code quick connect
+# Claude Code quick connect (Hosted MCP)
 claude mcp add --transport http syro https://api.syro.ai/api/v1/mcp
+
+# Or install the Claude Code plugin (Hosted MCP + Syro Skill)
+/plugin install syro --marketplace syro-ai/syro-mcp-server
 ```
 
 ---

@@ -1,0 +1,16 @@
+{
+  "name": "syro-ai",
+  "owner": {
+    "name": "Syro",
+    "email": "support@syro.ai"
+  },
+  "metadata": {
+    "description": "Official Claude Code plugin marketplace for Syro (syro.ai)."
+  },
+  "plugins": [
+    {
+      "name": "syro",
+      "source": "./"
+    }
+  ]
+}
