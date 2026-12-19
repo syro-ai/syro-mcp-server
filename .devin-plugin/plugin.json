@@ -2,7 +2,7 @@
   "name": "syro",
   "displayName": "Syro",
   "description": "Inspect Syro storefronts, products, bookings, and orders, and draft website or catalog edits for owner review",
-  "shortDescription": "Storefronts, products, bookings, and Draft-Branch edits",
+  "shortDescription": "Storefronts, products, and bookings",
   "homepage": "https://syro.ai/mcp",
   "repository": "https://github.com/syro-ai/syro-mcp-server",
   "logo": "assets/logo-400x400.png",
