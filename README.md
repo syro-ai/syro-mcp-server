@@ -1,3 +1,17 @@
+<p align="center">
+  <a href="https://syro.ai/mcp">
+    <img src="./assets/banner-mcp.png" alt="Syro Official MCP Server — Hosted OAuth 2.1 HTTP & Local Stdio" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@syroai/syro-mcp-server"><img src="https://img.shields.io/npm/v/@syroai/syro-mcp-server?color=1d4ed8&label=npm" alt="npm version" /></a>
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers/ai.syro%2Fsyro-mcp-server/versions/latest"><img src="https://img.shields.io/badge/MCP_Registry-ai.syro%2Fsyro--mcp--server-0f172a" alt="Official MCP Registry" /></a>
+  <a href="https://syro.ai/mcp"><img src="https://img.shields.io/badge/Transport-OAuth_2.1_HTTP_%2B_Stdio-2563eb" alt="Transport" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Node-%3E%3D20-334155" alt="Node >=20" />
+</p>
+
 # Syro MCP Server (`@syroai/syro-mcp-server`)
 
 Official Model Context Protocol (MCP) integration for **[Syro](https://syro.ai)**, a platform for running AI agents across an online business.
@@ -6,6 +20,7 @@ Connect **ChatGPT, Claude, Claude Code, Codex, Cursor, VS Code, or any MCP-compa
 
 - **Website:** https://syro.ai
 - **Hosted MCP Endpoint (OAuth 2.1 + S256 PKCE):** `https://api.syro.ai/api/v1/mcp`
+- **Official MCP Registry:** `ai.syro/syro-mcp-server`
 - **Documentation:** https://syro.ai/mcp
 - **Support & OAuth Revocation:** https://syro.ai/support · `support@syro.ai`
 - **Privacy Policy:** https://syro.ai/privacy
@@ -32,6 +47,11 @@ No local installation or static API keys required. Connect directly using OAuth 
 - **Streamable HTTP MCP URL:** `https://api.syro.ai/api/v1/mcp`
 - **Authentication:** OAuth 2.1 with Space selection and explicit read / draft-write consent
 - **Revoking access:** Open **Syro → Settings → Connected Apps / Integrations** (or see https://syro.ai/support) to revoke any assistant grant immediately.
+
+```bash
+# Claude Code quick connect
+claude mcp add --transport http syro https://api.syro.ai/api/v1/mcp
+```
 
 ---
 
