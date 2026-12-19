@@ -20,8 +20,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 1590,
-      "sha256": "8dba02cb61d272aa952fd59c3cc73bc9f47a43804eb4291c6e30811e78a1e923"
+      "bytes": 1591,
+      "sha256": "b9f5301d587a5457ccf98391e1db3063e7c81ab63379bbaea90381dcbf850cc3"
     },
     {
       "path": "README.md",
@@ -69,5 +69,5 @@
       "sha256": "ac305e6dbc47c01e8d91151e1136d985f412879626b3996a038488cdcbe9fbf5"
     }
   ],
-  "treeHash": "fd0a969bd77d7e88ba0f1e7f4f552e1e4632da3b09cffc84d450027f40201605"
+  "treeHash": "01588afcce254ee57ce14ac17b3dd5c8f58386f889bde800aac054b0d5afa7a1"
 }

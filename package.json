@@ -1,7 +1,7 @@
 {
   "name": "@syro/syro-mcp-server",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
   "mcpName": "ai.syro/syro-mcp-server",
   "license": "MIT",
   "type": "module",
