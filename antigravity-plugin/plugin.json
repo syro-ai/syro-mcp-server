@@ -1,0 +1,20 @@
+{
+  "name": "syro",
+  "displayName": "Syro",
+  "version": "0.1.0",
+  "description": "Connect to a Syro workspace to inspect storefronts, products, bookings, and orders, and propose edits on Draft Branches for owner review.",
+  "author": {
+    "name": "Syro",
+    "email": "support@syro.ai",
+    "url": "https://syro.ai"
+  },
+  "homepage": "https://syro.ai/mcp",
+  "repository": "https://github.com/syro-ai/syro-mcp-server",
+  "license": "MIT",
+  "logo": "logo.png",
+  "suggestedPrompts": [
+    "List the active products and prices in my Syro workspace.",
+    "Show upcoming Calendar Bookings and recent orders in my Syro store.",
+    "Draft an updated headline and description for my primary product page on a Draft Branch named seo-refresh."
+  ]
+}

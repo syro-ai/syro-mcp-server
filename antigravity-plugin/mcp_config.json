@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "syro": {
+      "serverUrl": "https://api.syro.ai/api/v1/mcp"
+    }
+  }
+}

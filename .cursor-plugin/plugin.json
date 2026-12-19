@@ -1,0 +1,28 @@
+{
+  "name": "syro",
+  "displayName": "Syro",
+  "version": "0.1.0",
+  "description": "Inspect Syro storefronts, digital & physical products, bookings, and orders, and propose edits on Draft Branches for owner review.",
+  "author": {
+    "name": "Syro",
+    "url": "https://syro.ai",
+    "email": "support@syro.ai"
+  },
+  "homepage": "https://syro.ai/mcp",
+  "repository": "https://github.com/syro-ai/syro-mcp-server",
+  "license": "MIT",
+  "logo": "assets/logo-400x400.png",
+  "keywords": [
+    "syro",
+    "ecommerce",
+    "storefront",
+    "bookings",
+    "mcp",
+    "draft-branches"
+  ],
+  "mcpServers": {
+    "syro": {
+      "url": "https://api.syro.ai/api/v1/mcp"
+    }
+  }
+}
