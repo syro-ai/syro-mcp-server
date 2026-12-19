@@ -1,0 +1,21 @@
+{
+  "identifier": "syro-ai-syro-mcp-server",
+  "name": "Syro",
+  "version": "0.1.0",
+  "description": "Connect to a Syro workspace via hosted OAuth 2.1 Streamable HTTP or local stdio to inspect storefronts, digital & physical products, Calendar Bookings, orders, and coupons, and propose edits safely on Draft Branches for owner review.",
+  "author": "Syro",
+  "authorUrl": "https://syro.ai",
+  "homepage": "https://syro.ai/mcp",
+  "icon": "https://syro.ai/brand/logo/syro-app-icon-512.png",
+  "cloudEndpoint": "https://api.syro.ai/api/v1/mcp",
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "syro",
+    "ecommerce",
+    "storefront",
+    "bookings",
+    "oauth2",
+    "ai-agents"
+  ]
+}
