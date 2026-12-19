@@ -1,5 +1,5 @@
 {
-  "name": "@syro/syro-mcp-server",
+  "name": "@syroai/syro-mcp-server",
   "version": "0.1.0",
   "private": false,
   "mcpName": "ai.syro/syro-mcp-server",
@@ -9,7 +9,7 @@
   "homepage": "https://syro.ai/mcp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/syro-ai/syro-mcp-server.git"
+    "url": "git+https://github.com/syro-ai/syro-mcp-server.git"
   },
   "keywords": [
     "mcp",

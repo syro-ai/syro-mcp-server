@@ -1,4 +1,4 @@
-# Syro MCP Server (`@syro/syro-mcp-server`)
+# Syro MCP Server (`@syroai/syro-mcp-server`)
 
 Official Model Context Protocol (MCP) integration for **[Syro](https://syro.ai)**, a platform for running AI agents across an online business.
 
@@ -37,7 +37,7 @@ No local installation or static API keys required. Connect directly using OAuth 
 
 ## Option 2: Local Stdio MCP Server (Claude Desktop, Cursor, Codex, VS Code)
 
-The local stdio server (`@syro/syro-mcp-server`) forwards JSON-RPC 2.0 MCP messages unchanged to `POST https://api.syro.ai/api/v1/agent/types/mcp` with your Syro API key. Requires **Node.js >= 20**.
+The local stdio server (`@syroai/syro-mcp-server`) forwards JSON-RPC 2.0 MCP messages unchanged to `POST https://api.syro.ai/api/v1/agent/types/mcp` with your Syro API key. Requires **Node.js >= 20**.
 
 ### Claude Desktop / Cursor / Codex / VS Code Config
 
@@ -46,7 +46,7 @@ The local stdio server (`@syro/syro-mcp-server`) forwards JSON-RPC 2.0 MCP messa
   "mcpServers": {
     "syro": {
       "command": "npx",
-      "args": ["-y", "@syro/syro-mcp-server@0.1.0"],
+      "args": ["-y", "@syroai/syro-mcp-server@0.1.0"],
       "env": {
         "SYRO_API_KEY": "YOUR_SYRO_API_KEY",
         "SYRO_BRANCH": "main"

@@ -1,7 +1,7 @@
 {
   "schema": "syro-mcp-package-integrity.v1",
   "package": {
-    "name": "@syro/syro-mcp-server",
+    "name": "@syroai/syro-mcp-server",
     "version": "0.1.0"
   },
   "hashAlgorithm": "sha256",
@@ -20,13 +20,13 @@
     },
     {
       "path": "package.json",
-      "bytes": 1591,
-      "sha256": "b9f5301d587a5457ccf98391e1db3063e7c81ab63379bbaea90381dcbf850cc3"
+      "bytes": 1597,
+      "sha256": "1b8767e8151af7811471d567f820f27f73cb3dec420253f98fa8d775ef2307ed"
     },
     {
       "path": "README.md",
-      "bytes": 4977,
-      "sha256": "4eaa3f27b999f2de683f4df8990deef672c397bf59407318d852623a0bed4d11"
+      "bytes": 4983,
+      "sha256": "409b27b5c751f77f47925d225c73260bec703f1c07170e92a088dd0259497c09"
     },
     {
       "path": "scripts/integrity-common.mjs",
@@ -69,5 +69,5 @@
       "sha256": "ac305e6dbc47c01e8d91151e1136d985f412879626b3996a038488cdcbe9fbf5"
     }
   ],
-  "treeHash": "01588afcce254ee57ce14ac17b3dd5c8f58386f889bde800aac054b0d5afa7a1"
+  "treeHash": "18a3035724ac723cc65de8b9f281836036ba877a8279f65053a06ac761978211"
 }
