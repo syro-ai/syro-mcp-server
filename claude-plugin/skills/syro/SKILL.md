@@ -1,32 +1,25 @@
 ---
 name: syro
-description: Connect Claude to a Syro workspace via Hosted OAuth 2.1 MCP to inspect storefronts, digital & physical products, Calendar Bookings, orders, and coupons, and propose website or catalog edits safely on Draft Branches for owner review before Deploy.
+description: Connect Claude to a Syro workspace via hosted OAuth 2.1 MCP to inspect storefronts, digital and physical products, Calendar Bookings, orders, and coupons, and propose website or catalog edits safely on Draft Branches for owner review before publishing.
 ---
 
-# Syro MCP Skill
+# Syro Workspace Guide
 
-Use this skill whenever the user wants to inspect or draft updates to their **[Syro](https://syro.ai)** online storefront, product catalog, Calendar Bookings, orders, or coupons through Syro's hosted remote MCP server (`https://api.syro.ai/api/v1/mcp`).
+Use this skill whenever the user asks to inspect or draft updates for their Syro online storefront, product catalog, Calendar Bookings, orders, or coupons through the connected Syro remote MCP server.
 
-## Authentication & Data Handling
+## Authentication and Scope
 
-- **Hosted Remote MCP (OAuth 2.1 + S256 PKCE):** Connects over HTTPS to `https://api.syro.ai/api/v1/mcp`. No local binaries or scripts run on the user's machine.
-- **Data sent:** Only tool parameters and requested edits for the user's selected Syro Space are sent to `https://api.syro.ai/api/v1/mcp` under the granted OAuth token. Access can be revoked anytime in Syro Settings (`https://syro.ai/support`).
+- Connects via OAuth 2.1 with PKCE to the user's selected Syro workspace.
+- Every OAuth grant is scoped to a single workspace and permission level (read-only or read-and-draft).
+- Only tool parameters and requested workspace reads or Draft-Branch changes are sent to Syro.
 
-## Safety & Owner-Control Rules
+## Safety and Owner-Control Rules
 
-- **Draft-Branch writes by default:** Storefront and catalog edits land on a named Draft Branch (for example `seo-refresh` or `spring-promo`) rather than live production (`Main`). Summarize the diff so the owner can review and approve Deploy inside Syro.
-- **Respect read-only grants:** If the connected token is read-only, mutation calls return `scope_not_granted`. Do not retry mutations; summarize proposed changes for the user instead.
-- **Owner-only actions (`human_only`):** Live production deploys, Stripe payouts, API key management, team invites, and billing or plan changes are intentionally unreachable via MCP. Direct the owner to perform those inside the Syro dashboard.
-- **Single-Space isolation:** Every OAuth grant is scoped to one selected Syro Space.
+- **Stage writes on Draft Branches:** Storefront and product catalog edits belong on a named Draft Branch (for example, `seo-refresh` or `spring-promo`) rather than live production (`Main`). Summarize proposed changes clearly so the business owner can review diffs and publish inside Syro.
+- **Respect read-only grants:** If a write tool returns `scope_not_granted`, do not retry mutation calls. Present the suggested changes in text for the user instead.
+- **Owner-only actions (`human_only`):** Publishing live to production, Stripe payouts, billing or plan updates, team invitations, and workspace key management are restricted to the Syro dashboard. Direct the owner to complete those actions in Syro.
 
-## Core Workflows
+## Recommended Workflows
 
-1. **Read-Only Store Inspection:** List active digital and physical products, prices, Calendar Bookings availability, coupons, and recent orders without modifying state.
-2. **Draft-Branch Storefront & Catalog Edit:** Draft updated copy, pricing, or catalog items on a named Draft Branch, then present the diff for owner review inside Syro.
-
-## References
-
-- Setup Docs: https://syro.ai/mcp/claude
-- Capabilities Reference: https://syro.ai/mcp/capabilities
-- Support & OAuth Revocation: https://syro.ai/support (`support@syro.ai`)
-- Privacy & Terms: https://syro.ai/privacy · https://syro.ai/terms
+1. **Read-only store audit:** List active digital and physical products, pricing, Calendar Bookings availability, coupons, and recent orders without modifying workspace state.
+2. **Draft-Branch copy or catalog update:** Propose updated storefront copy, product descriptions, or catalog items on a named Draft Branch and summarize the exact diff for owner approval inside Syro.
