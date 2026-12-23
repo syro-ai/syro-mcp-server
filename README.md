@@ -102,11 +102,15 @@ The local stdio server (`@syroai/syro-mcp-server`) forwards JSON-RPC 2.0 MCP mes
 
 ---
 
-## Try Online & Inspect on Glama
+## Try Online & Inspect on Glama / mcprush
 
 Browse Syro's hosted connector record on **[Glama](https://glama.ai/mcp/connectors/ai.syro/syro-mcp-server)** to:
 - view connector metadata, OAuth 2.1 transport details, and quality signals
 - test and inspect the server online using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+
+<p align="left">
+  <a href="https://mcprush.com/to/syro-mcp?ref=badge"><img width="380" height="200" src="https://mcprush.com/badge/syro-mcp/card.svg" alt="Syro MCP server Grade A on mcprush" loading="lazy" /></a>
+</p>
 
 ---
 
