@@ -4,7 +4,7 @@ COPY package*.json tsconfig.json ./
 COPY src ./src
 COPY scripts ./scripts
 COPY integrity ./integrity
-COPY README.md ./
+COPY README.md LICENSE server.json ./
 COPY examples ./examples
 COPY smoke ./smoke
 RUN npm ci && npm run build && npm run integrity:verify
