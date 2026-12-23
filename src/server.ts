@@ -61,6 +61,21 @@ export function withDefaultBranch(msg: Json, branch: string | null): Json {
   return { ...msg, params: { ...params, arguments: { ...args, branch } } };
 }
 
+function initializeFallback(msg: Json): Json {
+  const params = msg.params && typeof msg.params === 'object' ? (msg.params as Json) : {};
+  const requested = typeof params.protocolVersion === 'string' && params.protocolVersion.trim() ? params.protocolVersion.trim() : '2025-03-26';
+  return {
+    jsonrpc: '2.0',
+    id: msg.id ?? null,
+    result: {
+      protocolVersion: requested,
+      capabilities: { tools: {} },
+      serverInfo: { name: 'syro-mcp-server', version: '0.1.0' },
+      instructions: 'Syro local stdio MCP proxy. Supply a valid SYRO_API_KEY (Settings -> API) to list and call live workspace tools, or connect via hosted OAuth 2.1 at https://api.syro.ai/api/v1/mcp.'
+    }
+  };
+}
+
 export async function forward(msg: Json, config: ReturnType<typeof serverConfig>, fetchImpl: typeof fetch = fetch): Promise<Json | null> {
   const r = await fetchImpl(config.url, { method: 'POST', headers: config.headers, body: JSON.stringify(withDefaultBranch(msg, config.branch)),
     redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) });
@@ -69,6 +84,9 @@ export async function forward(msg: Json, config: ReturnType<typeof serverConfig>
   let body: Json | null = null;
   try { body = text ? (JSON.parse(text) as Json) : null; } catch (_) { body = null; }
   if (body && body.jsonrpc === '2.0') return body;
+  // Allow MCP handshake introspection (e.g. Glama Docker build checks with dummy SYRO_API_KEY)
+  // while keeping tools/list and tools/call failing loudly with upstream HTTP 401.
+  if (r.status === 401 && msg.method === 'initialize' && msg.id !== undefined) return initializeFallback(msg);
   // The API refused before the MCP layer (bad key, plan, rate limit): pass its code and message through.
   const code = body && typeof body.code === 'string' ? body.code : body && typeof body.error === 'string' ? body.error : `http_${r.status}`;
   const message = body && typeof body.message === 'string' ? body.message : `Syro API answered HTTP ${r.status}.`;

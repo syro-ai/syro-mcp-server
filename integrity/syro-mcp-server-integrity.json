@@ -60,8 +60,8 @@
     },
     {
       "path": "src/server.ts",
-      "bytes": 6284,
-      "sha256": "39d3cc26e6a77fac4a33ef2224a6e1e208ccb68b086654aaca0685e734d27044"
+      "bytes": 7276,
+      "sha256": "d429bf8fe89f5fb276bf8a98dbcd5e85784fd6264fd7a65df3e8ea6b2e03b888"
     },
     {
       "path": "tsconfig.json",
@@ -69,5 +69,5 @@
       "sha256": "ac305e6dbc47c01e8d91151e1136d985f412879626b3996a038488cdcbe9fbf5"
     }
   ],
-  "treeHash": "7c990d6fbe1a3dcdb7521fe30a42b3a516382af86109a236993920a5849a7b6e"
+  "treeHash": "d682349b04546c98d765f137f83ddbb94abaeb47294e268c330a6f44d4cc792f"
 }
