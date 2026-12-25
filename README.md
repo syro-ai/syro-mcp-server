@@ -13,6 +13,8 @@
 </p>
 
 # Syro MCP Server (`@syroai/syro-mcp-server`)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-syro-ai-syro-mcp-server-2955b4a6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-syro-ai-syro-mcp-server-2955b4a6)
+
 
 Official Model Context Protocol (MCP) integration for **[Syro](https://syro.ai)**, a platform for running AI agents across an online business.
 
